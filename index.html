@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA: Solo Task Hunter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --system-blue: #00e5ff;
+            --system-green: #00ff00;
+            --system-bg: rgba(0, 10, 20, 0.9);
+        }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #001a33 0%, #000 100%);
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        
+        /* Layout Base do Sistema */
+        .system-window {
+            background: var(--system-bg);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Animações de Gradiente */
+        @keyframes moving-border {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Borda Ranks */
+        .border-rank-e { border: 2px solid transparent; background: linear-gradient(var(--system-bg), var(--system-bg)) padding-box, linear-gradient(45deg, #4b5563, #9ca3af, #4b5563) border-box; box-shadow: 0 0 10px rgba(156, 163, 175, 0.4); }
+        .border-rank-d { border: 2px solid transparent; background: linear-gradient(var(--system-bg), var(--system-bg)) padding-box, linear-gradient(45deg, #00e5ff, #0099cc, #00e5ff) border-box; box-shadow: 0 0 12px rgba(0, 229, 255, 0.4); }
+        .border-rank-c { border: 2px solid transparent; background: linear-gradient(var(--system-bg), var(--system-bg)) padding-box, linear-gradient(45deg, #22c55e, #166534, #22c55e) border-box; box-shadow: 0 0 12px rgba(34, 197, 94, 0.4); }
+        .border-rank-b { border: 2px solid transparent; background: linear-gradient(var(--system-bg), var(--system-bg)) padding-box, linear-gradient(45deg, #22c55e, #f59e0b, #22c55e, #f59e0b) border-box; background-size: 200% 200%; animation: moving-border 3s linear infinite; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+        .border-rank-a { border: 2px solid transparent; background: linear-gradient(var(--system-bg), var(--system-bg)) padding-box, linear-gradient(45deg, #ffd700, #c0c0c0, #ffd700, #e2e2e2) border-box; background-size: 200% 200%; animation: moving-border 4s linear infinite; box-shadow: 0 0 18px rgba(255, 215, 0, 0.5); }
+        .border-rank-s { border: 5px double #ffffff; box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(200, 200, 200, 0.4); background-color: var(--system-bg); background-clip: padding-box; position: relative; z-index: 10; }
+
+        .scanlines::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 200;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .arise-btn { background: linear-gradient(45deg, #1e1b4b, #6d28d9); border: 1px solid #a855f7; transition: all 0.3s; }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+
+        .glitch-text { position: relative; display: inline-block; }
+        .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .glitch-text::before { left: 2px; text-shadow: -2px 0 #00ff00; clip: rect(44px, 450px, 56px, 0); animation: glitch-anim 5s infinite linear alternate-reverse; }
+        .glitch-text::after { left: -2px; text-shadow: -2px 0 #00fff9, 2px 2px #00ff00; animation: glitch-anim2 1s infinite linear alternate-reverse; }
+
+        @keyframes glitch-anim { 0% { clip: rect(31px, 9999px, 94px, 0); transform: skew(0.85deg); } 100% { clip: rect(12px, 9999px, 5px, 0); transform: skew(0.42deg); } }
+        @keyframes glitch-anim2 { 0% { clip: rect(65px, 9999px, 100px, 0); transform: skew(0.45deg); } 100% { clip: rect(100px, 9999px, 56px, 0); transform: skew(0.2deg); } }
+
+        .incredible-fade-in {
+            animation: incredibleFade 2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes incredibleFade {
+            0% { opacity: 0; transform: scale(0.6) rotateX(45deg); filter: blur(20px) brightness(2); }
+            100% { opacity: 1; transform: scale(1) rotateX(0); filter: blur(0) brightness(1); }
+        }
+
+        /* Linhas Neon */
+        .neon-line-h {
+            height: 2px;
+            background: #00ff00;
+            box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+            position: absolute;
+            width: 0;
+            animation: growLineH 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        .neon-line-v {
+            width: 2px;
+            background: #00ff00;
+            box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+            position: absolute;
+            height: 0;
+            animation: growLineV 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes growLineH { to { width: 100%; } }
+        @keyframes growLineV { to { height: 100%; } }
+
+        .neon-pulse-green {
+            animation: pulseGreen 2s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% { text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00; }
+            50% { text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00, 0 0 60px #00ff00; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="scanlines">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
